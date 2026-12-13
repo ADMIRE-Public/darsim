@@ -19,6 +19,9 @@ classdef end_of_sim_evaluator
             % if Time >= obj.TotalTime || Ndt == obj.MaxNumberOfTimeSteps
             if Time >= obj.TotalTime
                 End = 1;
+            elseif Ndt == obj.MaxNumberOfTimeSteps
+                disp("Maximum number of time steps reached.")
+                End = 1;
             end
         end
     end
