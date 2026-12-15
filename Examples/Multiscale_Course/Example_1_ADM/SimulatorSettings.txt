@@ -39,7 +39,7 @@ COARSENING_CRITERION
 VARIABLE
 	z_1
 TOLERANCE
-	1e-3
+	1e-2
 
 --Constant, Homogeneous, MS
 --When using homogenization (DLGR=1), use "Constant" pressure interpolator.

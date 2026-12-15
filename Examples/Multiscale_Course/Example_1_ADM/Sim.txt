@@ -3,7 +3,7 @@
 
 --Name
 TITLE
-	ADM
+	Example_1
 
 --Gravity Control
 GRAVITY
@@ -106,7 +106,7 @@ WELL_START
 		WI
 		9.2
 	SCHEDULE ([Open, Close, Open, Close, ...] in days)
-		0, 600
+		0, 720
 	COMPOSITION
 		1
 	BOUNDARY_CONDITION
@@ -128,7 +128,7 @@ WELL_START
 		WI
 		9.2
 	SCHEDULE ([Open, Close, Open, Close, ...] in days)
-		0, 600
+		0, 720
 	BOUNDARY_CONDITION
 		TEMPERATURE (K)
 		300
