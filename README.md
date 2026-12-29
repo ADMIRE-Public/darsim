@@ -114,24 +114,44 @@ DARSim is provided for **research use only**.
 
 The authors and Delft University of Technology assume **no liability** for the use of this software or its results.
 
-### Principal Investigators
+### Principal Investigator
 
-- Hadi Hajibeygi (TU Delft, Civil Engineering and Geosciences)
-- Cornelis Vuik (TU Delft, Delft Institute of Applied Mathematics)
+- Hadi Hajibeygi (TU Delft)
+
+### Collaborators
+- Cornelis Vuik (TU Delft)
+- Mohammed Al Kobaisi (Khalifah University)
 
 ### Contributors List
 
-Current and previous members of the DARSim development team include (but is not limited to):
+Current members of the DARSim development team include (but is not limited to):
 
-- Mengjie Zhao
-- Amin Masaghi Bonabi
-- Ryan Haagenson
-- Yuhang Wang
-- Artur Castiel
-- Mousa HosseiniMehr
-- Janio Piguave
-- Matei Ţene
-- Matteo Cusini
+- Ryan Haagenson, Research Associate
+- Mengjie Zhao, Postdoctoral Scholar
+- Amin Masaghi Bonabi, PhD Candidate
+- Mathias José Kreutz Erdtmann, PhD Candidate 
+
+Former DARSim simulator development team (part of the full DARSim research team):
+
+-	Matteo Cusini, former PhD Candidate
+-	Mousa HosseiniMehr, former PhD Candidate
+-	Yuhang Wang, former Postdoc
+-	Matei Ţene, former PhD Candidate
+-	Artur Castiel, former Postdoc 
+-	Ludovica Carciopolo, former visiting Phd Candidate
+-	Janio Piguave, former MSc student
+-	Thomas Visser, former MSc student
+-	Tim van den Dorpel, former MSc student
+-	Dan Ris, former MSc student
+-	Arjan Marelis, former MSc student
+-	Rhadityo Arbarim, former MSc student
+-	Jeroen Rijntjes, former MSc student
+-	Barnaby Fryer, former MSc student
+-	Sander Pluimers, former MSc student
+-	Robin Gielisse, former MSc student
+-	Swej Shah, former MSc student
+-	Meeneesh Kardale, former MSc student
+
 
 ### Citations
 
