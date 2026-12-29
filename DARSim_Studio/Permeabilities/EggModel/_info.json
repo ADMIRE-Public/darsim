@@ -1,0 +1,11 @@
+{
+  "unit": "mD",
+  "scale": "Linear",
+  "length": [
+    480,
+    480,
+    28
+  ],
+  "description": "Egg model realisation (60 x 60 x 7)",
+  "source": "DARSim2/Permeability: EggModel/EggModel"
+}

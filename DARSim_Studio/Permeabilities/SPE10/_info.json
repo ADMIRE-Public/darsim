@@ -1,0 +1,10 @@
+{
+  "unit": "mD",
+  "scale": "Linear",
+  "length": [
+    2200,
+    600,
+    1
+  ],
+  "source": "DARSim2/Permeability: SPE10"
+}

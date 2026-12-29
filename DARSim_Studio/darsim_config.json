@@ -1,0 +1,10 @@
+{
+  "workspace": "C:\\Users\\amisaghibonabi\\DARSim_Studio_Workspace",
+  "matlab": "auto",
+  "port": 8766,
+  "auto_update_on_start": true,
+  "repo": {
+    "url": "https://github.com/ADMIRE-Public/darsim.git",
+    "branch": "main"
+  }
+}
