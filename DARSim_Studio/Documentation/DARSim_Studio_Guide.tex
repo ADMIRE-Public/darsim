@@ -1,0 +1,732 @@
+% DARSim Studio - Installation and User Guide
+% Compile with:  latexmk -pdf DARSim_Studio_Guide.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds,shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyvrb}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+
+% ---------------------------------------------------------------- settings you may want to edit
+\newcommand{\docversion}{1.0}
+\newcommand{\docdate}{December 2026}
+\newcommand{\docauthor}{DARSim development team, TU Delft}
+
+% ---------------------------------------------------------------- style
+\definecolor{accent}{HTML}{2F6FDE}
+\definecolor{soft}{HTML}{E4EDFB}
+\definecolor{ink2}{HTML}{55544F}
+\definecolor{warnbg}{HTML}{FFF4E0}
+\definecolor{warnfg}{HTML}{8A5A00}
+\definecolor{inbox}{HTML}{E8F4EC}
+\definecolor{inedge}{HTML}{1A8F4C}
+\definecolor{outbox}{HTML}{FCE9EC}
+\definecolor{outedge}{HTML}{C23B55}
+\definecolor{codebox}{HTML}{EEF2FA}
+\definecolor{gray1}{HTML}{F3F3F1}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{14pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\raisebox{-0.25ex}{\includegraphics[height=1.8ex]{figures/DARSim_logo.png}}\ \small\color{ink2}Studio --- Installation and User Guide}
+\fancyhead[R]{\small\color{ink2}v\docversion}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\ui}[1]{\textsf{\textbf{#1}}}
+\DeclareUrlCommand\file{\urlstyle{tt}}
+\newcommand{\key}[1]{\texttt{#1}}
+\newtcolorbox{note}[1][Note]{colback=soft,colframe=soft,arc=3pt,boxrule=0pt,left=7pt,right=7pt,top=5pt,bottom=5pt,before upper={\textbf{#1.}~}}
+\newtcolorbox{warn}[1][Important]{colback=warnbg,colframe=warnbg,arc=3pt,boxrule=0pt,left=7pt,right=7pt,top=5pt,bottom=5pt,coltext=warnfg,before upper={\textbf{#1.}~}}
+
+% ---------------------------------------------------------------- flow-chart styles
+\tikzset{
+  >=Stealth,
+  box/.style={draw=accent!70,fill=codebox,rounded corners=3pt,align=center,font=\small,inner sep=4pt,minimum height=8mm},
+  inbox/.style={draw=inedge,fill=inbox,rounded corners=3pt,align=left,font=\small,inner sep=4pt},
+  outbox/.style={draw=outedge,fill=outbox,rounded corners=3pt,align=left,font=\small,inner sep=4pt},
+  stp/.style={draw=ink2!60,fill=gray1,rounded corners=3pt,align=center,font=\small,inner sep=3pt,minimum height=7mm},
+  lab/.style={font=\scriptsize\color{ink2},align=center},
+  arr/.style={->,thick,color=ink2},
+  group/.style={draw=accent!45,dashed,rounded corners=5pt,inner sep=6pt},
+}
+
+\begin{document}
+
+\begin{titlepage}
+  \vspace*{1.5cm}
+  \includegraphics[width=0.55\linewidth]{figures/DARSim_logo.png}\par\vspace{1.0cm}
+  {\color{accent}\rule{\linewidth}{2pt}}\par\vspace{0.6cm}
+  {\Huge\bfseries DARSim Studio\par}\vspace{0.3cm}
+  {\Large Installation and User Guide\par}\vspace{0.3cm}
+  {\large\color{ink2} A browser interface for the DARSim reservoir simulator\par}
+  \vspace{0.4cm}{\color{accent}\rule{\linewidth}{2pt}}\par
+  \vspace{1.2cm}
+  \includegraphics[width=\linewidth]{figures/spe10.png}
+  \vfill
+  {\large \docauthor\par}
+  {\color{ink2} Version \docversion\ \ $\cdot$\ \ \docdate\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{What is DARSim Studio?}
+% =====================================================================
+DARSim (\url{https://github.com/ADMIRE-Public/darsim}) is the Delft Advanced Reservoir Simulator: a MATLAB code for
+multiphase, multicomponent flow in porous media, developed for CO$_2$ storage (CCS) and underground hydrogen storage
+(UHS). It solves the flow equations fully implicitly with a finite-volume method on Cartesian, corner-point and
+unstructured grids, with embedded fractures (pEDFM) and Algebraic Dynamic Multilevel (ADM) model reduction.
+
+DARSim Studio is a graphical interface for it. It opens in your web browser and lets you:
+\begin{itemize}
+  \item pick any of DARSim's examples and integration tests, or create a case of your own with \ui{New case\ldots};
+  \item change the input with forms instead of editing text files: grid, permeability, porosity, fluid, relative
+        permeability and capillary pressure, initial conditions, wells, fractures and simulator settings;
+  \item see the case in 3D before running it: geometry, wells, fractures, the ADM coarse grids, permeability and porosity;
+  \item choose permeability fields from a library of 312 fields (SPE10 including the full 3D model, the Egg model,
+        geostatistical ensembles and more), and cut any part of a field to your grid;
+  \item run DARSim in MATLAB with one click, on one or more cores, and follow MATLAB's output live;
+  \item explore the results in 3D with a time slider, including the adaptive ADM grid as it changes in time, the
+        fractures, basis functions, and the production curves of every well.
+\end{itemize}
+Everything runs on your own computer. The interface always uses the newest DARSim from GitHub.
+
+% =====================================================================
+\section{What you need}\label{sec:requirements}
+% =====================================================================
+\begin{table}[H]
+\centering
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}L@{}}
+\toprule
+\textbf{Requirement} & \textbf{Details} \\
+\midrule
+\textbf{MATLAB} & R2022b or newer, with the \textbf{Curve Fitting Toolbox} (required), the \textbf{Symbolic Math Toolbox}
+  (needed for the \key{BlackOil} fluid model) and the \textbf{Parallel Computing Toolbox} (only for runs on more than one core). \\
+\textbf{Python} & 3.9 or newer. Only the standard library is used: no \texttt{pip install} is needed. \\
+\textbf{Web browser} & Any recent Chrome, Edge, Firefox or Safari. \\
+\textbf{Internet} & For the first start, which downloads DARSim from GitHub (about 150\,MB). \texttt{git} is used when it is installed, but it is not required. \\
+\textbf{Disk space} & About 400\,MB for DARSim Studio with its permeability library and DARSim, plus space for results. \\
+\bottomrule
+\end{tabularx}
+\caption{Software needed on each computer (Windows, macOS or Linux).}
+\end{table}
+
+% =====================================================================
+\section{Installation and first start}\label{sec:install}
+% =====================================================================
+Unzip \file{DARSim_Studio.zip} anywhere, for example in your Documents folder. Then start it:
+\begin{itemize}
+  \item \textbf{Windows:} double-click \file{Start_DARSim_Studio.bat}. If Python is missing, the window offers to install
+        it; answer \key{Y}, then double-click the file again. (When you install Python yourself from
+        \url{https://www.python.org/downloads/}, tick \emph{``Add python.exe to PATH''}.) If Windows SmartScreen warns
+        about the file, choose \emph{More info $\rightarrow$ Run anyway}.
+  \item \textbf{macOS:} double-click \file{Start_DARSim_Studio.command}. The first time, macOS may say it cannot verify
+        the file: right-click it, choose \ui{Open}, then \ui{Open} again.
+  \item \textbf{Linux:} in a terminal, in the folder, run \texttt{./Start\_DARSim\_Studio.sh} (or \texttt{python3 darsim\_server.py}).
+\end{itemize}
+A terminal window opens and your browser shows the interface at \url{http://127.0.0.1:8766}. Keep the window open
+while you work; close it (or press \key{Ctrl+C} in it) to stop DARSim Studio.
+
+The first start takes a few minutes while DARSim downloads. The header then shows \key{darsim @ <commit>}, and the
+MATLAB chip turns green when MATLAB and its toolboxes are found. Every later start checks GitHub for a newer DARSim;
+you can also press \ui{Update from GitHub}.
+
+\begin{note}[Starting again]
+Starting DARSim Studio while an older copy is still running replaces the old one automatically (unless it is in the
+middle of a run). So after an update, simply start it again.
+\end{note}
+
+% =====================================================================
+\section{How it is connected}\label{sec:architecture}
+% =====================================================================
+DARSim Studio has two parts: the interface in your browser (\file{DARSim_Studio.html}) and a small Python server
+(\file{darsim_server.py}) that serves it, reads and writes the case files, and starts MATLAB. Nothing is uploaded.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=7mm and 9mm]
+  \node[box,minimum width=36mm] (ui) {\textbf{Browser}\\DARSim\_Studio.html\\forms $\cdot$ 3D viewer $\cdot$ charts};
+  \node[box,right=16mm of ui,minimum width=36mm] (srv) {\textbf{Local server}\\darsim\_server.py\\port 8766};
+  \node[box,right=16mm of srv,minimum width=34mm] (mat) {\textbf{MATLAB}\\\texttt{DARSim(run,'Sim.txt')}};
+  \node[box,above=9mm of srv,minimum width=36mm] (gh) {\textbf{GitHub}\\ADMIRE-Public/darsim};
+  \node[inbox,below=10mm of srv,minimum width=60mm,align=center] (ws) {\textbf{DARSim\_Studio\_Workspace/} (in your home folder)\\
+     \texttt{darsim/}\ \ clone of DARSim $\cdot$ \texttt{Cases/}\ \ your cases $\cdot$ \texttt{Runs/}\ \ one folder per run};
+  \draw[arr,<->] (ui) -- node[lab,above]{HTTP\\(127.0.0.1)} (srv);
+  \draw[arr] (srv) -- node[lab,above]{starts} (mat);
+  \draw[arr] (gh) -- node[lab,right]{clone / update} (srv);
+  \draw[arr,<->] (srv) -- node[lab,right]{read / write} (ws);
+  \draw[arr] (mat.south) |- node[lab,pos=0.25,right]{VTK output,\\log, curves} (ws.east);
+\end{tikzpicture}
+\caption{The parts of DARSim Studio and the folders it uses.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{The DARSim clone} (\file{darsim/}) is only read. Runs never change it: every run copies its case into
+        \file{Runs/<name>_<date>-<time>/} and runs DARSim there.
+  \item \textbf{Your cases} live in \file{Cases/<name>/}, with their deck, settings and data files.
+  \item \textbf{\file{darsim_config.json}} (next to the server) stores your MATLAB choice and the workspace folder.
+        It is personal and is created on the first start.
+\end{itemize}
+
+% =====================================================================
+\section{The DARSim simulator}\label{sec:darsim}
+% =====================================================================
+This chapter explains what happens inside DARSim when you press \ui{Run simulation}: which input files it reads,
+how the simulator is assembled from its parts, how a time step is solved, and what it writes.
+
+\subsection{From input files to results}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2.5mm and 8mm,
+    ibox/.style={inbox,text width=36mm,font=\scriptsize},
+    obox/.style={outbox,text width=38mm,font=\scriptsize},
+    sbox/.style={stp,text width=58mm,align=left,font=\scriptsize}]
+  % ---- simulator column
+  \node[sbox] (rd) {\textbf{1. Read the input} \hfill \texttt{create\_darsim\_settings}\\
+     \texttt{reader\_darsim3}: read the text files\\
+     \texttt{blueprint\_factory}: keywords $\rightarrow$ blueprints\\
+     \texttt{darsim2\_settings\_factory}: blueprints $\rightarrow$ settings};
+  \node[sbox,below=of rd] (fac) {\textbf{2. Assemble} \hfill \texttt{simulation\_factory}\\
+     \textbullet\ discretization: the grid (Cartesian, CPG or\\ \hspace*{2mm}unstructured), fracture grids, ADM grids\\
+     \textbullet\ fluid model: phases, flash, $k_r$, $P_c$\\
+     \textbullet\ production system: reservoir, fractures,\\ \hspace*{2mm}wells\\
+     \textbullet\ formulation (equations), initializer\\
+     \textbullet\ coupling (FIM), Newton and linear solver\\ \textbullet\ writer};
+  \node[sbox,below=of fac] (prep) {\textbf{3. Prepare} \hfill \texttt{SimulationDARSim}\\
+     transmissibilities, initial state, well indices, mappings};
+  \node[sbox,below=of prep,fill=soft] (loop) {\textbf{4. Time loop} \hfill \texttt{TimeLoop\_Driver}\\
+     for every time step $\Delta t$:\\
+     \hspace*{2mm}update properties (flash, $\rho$, $k_r$, $P_c$)\\
+     \hspace*{2mm}Newton: residual $r$ and Jacobian $J$\\
+     \hspace*{2mm}solve $J\,\delta x=-r$ \ (ADM: $R\,J\,P$)\\
+     \hspace*{2mm}not converged $\Rightarrow$ halve $\Delta t$ and retry\\
+     \hspace*{2mm}ADM: choose the grid of the next step\\
+     \hspace*{2mm}at report times: write output};
+  \node[fit=(rd)(loop),group,label={[lab,text=accent]above:\textbf{DARSIM} \texttt{DARSim(folder,'Sim.txt')}}] (SIM) {};
+  % ---- input column
+  \node[ibox,left=7mm of rd.north west,anchor=north east] (in1) {\textbf{Sim.txt} (main deck)\\ grid, rock, fluid, initial\\ state, wells, fractures};
+  \node[ibox,below=of in1] (in2) {\textbf{SimulatorSettings.txt}\\ time steps, reports, FIM,\\ linear solver, ADM};
+  \node[ibox,below=of in2] (in3) {\textbf{Property files}\\ permeability, porosity,\\ facies};
+  \node[ibox,below=of in3] (in4) {\textbf{LookupTable.txt}\\ $k_r$ and $P_c$ curves};
+  \node[ibox,below=of in4] (in5) {\textbf{Grid file}\\ CPG: \texttt{.grdecl}\\ unstructured: mesh \texttt{.m}};
+  \node[ibox,below=of in5] (in6) {\textbf{FractureInput.txt}\\ $\rightarrow$ \texttt{DARSimFracGen} $\rightarrow$\\ \texttt{Fracture\_Output.txt}};
+  \node[fit=(in1)(in6),group,draw=inedge,label={[lab,text=inedge]above:\textbf{INPUT} (case folder)}] (IN) {};
+  % ---- output column
+  \node[obox,right=7mm of rd.north east,anchor=north west] (o1) {\textbf{Output/VTK/}\\ \texttt{\ldots Reservoir}\textit{nnnn}\texttt{.vtk}\\ each report: $p$, $S$, $z$, $\rho$ per cell};
+  \node[obox,below=of o1] (o2) {\texttt{\ldots Reservoir}\textit{l}\texttt{Level}\textit{nnnn}\texttt{.vtk}\\ ADM coarse level $l$, its\\ active cells (\texttt{ActiveCoarse})};
+  \node[obox,below=of o2] (o3) {\textbf{Fracture and well VTK}\\ fracture cells; well paths};
+  \node[obox,below=of o3] (o4) {\textbf{Output/Solution/}\\ well rates, cumulatives};
+  \node[obox,below=of o4] (o5) {\textbf{matlab.log}\\ time steps, Newton\\ iterations, ADM cells};
+  \node[fit=(o1)(o5),group,draw=outedge,label={[lab,text=outedge]above:\textbf{OUTPUT} (run folder)}] (OUT) {};
+  \node[box,below=6mm of OUT,text width=38mm,font=\scriptsize] (vis) {\textbf{Visualisation}\\ Studio: Results, Production,\\ Run log (or ParaView)};
+  % ---- arrows
+  \draw[arr] (rd) -- (fac); \draw[arr] (fac) -- (prep); \draw[arr] (prep) -- (loop);
+  \draw[arr] (IN.east|-rd) -- (rd.west|-rd);
+  \draw[arr] (loop.east) -- ++(4mm,0) |- (OUT.west);
+  \draw[arr] (OUT) -- (vis);
+\end{tikzpicture}
+\caption{How DARSim turns the input files of a case (green) into results (red). \texttt{DARSim.m} calls the steps 1--4 in turn.}
+\label{fig:flow}
+\end{figure}
+
+The entry point is \texttt{DARSim(folder, 'Sim.txt'[, cores])} in \file{src/DARSim.m}. It reads the input into
+\emph{blueprints} (one per topic: grid, rock, fluid, wells, \ldots), turns them into simulation settings, lets
+\texttt{simulation\_factory} build the simulator objects, prepares them, and runs the time loop.
+
+\subsection{Source files and what they do}
+The new DARSim keeps its numerical core in \file{src/darsim_legacy/} and has a new reader and factory layer around it.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.6cm}L@{}}
+\toprule
+\textbf{File or folder (under \file{src/})} & \textbf{What it does} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Entry and assembly}}\\
+\file{DARSim.m}, \file{startup_darsim.m} & Entry point; sets the MATLAB path, starts a parallel pool when cores $>1$. \\
+\file{reader/reader_darsim3.m} & Reads \file{Sim.txt}, \file{SimulatorSettings.txt} and the fracture file. \\
+\file{reader/blueprint-factory/} & Sorts the keywords into blueprints and fills in defaults (\file{default-configuration-settings/}). \\
+\file{reader/darsim2_settings_factory.m} & Turns blueprints into the settings structure of the solver (formulation, FIM, ADM, output). \\
+\file{factory/simulation_factory.m} & Builds every simulator object: discretization, fluid model, relperm and capillarity models, wells, formulation, coupling, solvers, writer. \\
+\file{simulation/SimulationDARSim.m} & The simulation object: \texttt{prepare\_simulation()} and \texttt{Run()}. \\
+\multicolumn{2}{@{}l}{\textit{Grids and properties}}\\
+\file{factory/mesh-factories/} & Cartesian, corner-point (\texttt{build\_cornerpoint}) and unstructured meshes (\texttt{MeshCore}). \\
+\file{factory/reservoir-properties-factory/} & Permeability, porosity and facies fields (files must match \key{SPECGRID}). \\
+\file{darsim_legacy/Discretizations/} & Cartesian, corner-point and tetrahedral discretizations; transmissibilities; ADM and multiscale grids. \\
+\file{darsim_legacy/CornerPointGridGenerator/} & Converts and generates corner-point grid data (MRST functions). \\
+\multicolumn{2}{@{}l}{\textit{Physics}}\\
+\file{darsim_legacy/Fluid/} & Fluid models, phases, components, flash and K-values, relative permeability and capillary pressure models. \\
+\file{darsim_legacy/Formulations/} & Discrete equations: immiscible, overall composition (molar), with energy, geothermal. \\
+\file{darsim_legacy/ProductionSystem/} & Reservoir, fractures and wells (rate or pressure constraint). \\
+\file{darsim_legacy/Initializers/} & Initial state (uniform, hydrostatic, or from a file). \\
+\multicolumn{2}{@{}l}{\textit{Solution}}\\
+\file{darsim_legacy/Drivers/TimeLoop_Driver.m} & The time loop: time-step selection, reports, end of simulation. \\
+\file{darsim_legacy/CouplingStrategies/} & Fully implicit (FIM) or sequential coupling of the equations. \\
+\file{darsim_legacy/Solvers/} & Newton solver, convergence checks, linear solvers (direct, GMRES, BiCG, ADM). \\
+\file{darsim_legacy/ADMOperators/} & ADM restriction and prolongation operators, multiscale basis functions. \\
+\file{darsim_legacy/FracturesGenerator/} & \texttt{DARSimFracGen}: pEDFM connectivity of fractures and matrix. \\
+\file{darsim_legacy/Writer/} & VTK output, well curves, run summaries (ADM statistics). \\
+\bottomrule
+\end{tabularx}
+\caption{The main parts of the DARSim source code.}
+\end{table}
+
+\subsection{Fluid physics}\label{sec:physics}
+For each component $c$ DARSim solves a mass balance, with phase velocities from Darcy's law:
+\begin{equation*}
+\frac{\partial}{\partial t}\Big(\phi\sum_\alpha S_\alpha x_{c,\alpha}\rho_\alpha\Big)
++\nabla\cdot\Big(\sum_\alpha x_{c,\alpha}\rho_\alpha \mathbf{u}_\alpha\Big)
++\nabla\cdot\Big(\sum_\alpha S_\alpha\rho_\alpha \mathbf{J}_{c,\alpha}\Big)
+=\sum_\alpha x_{c,\alpha}\rho_\alpha\,(q_{w,\alpha}+q_{f,\alpha}),
+\end{equation*}
+\begin{equation*}
+\mathbf{u}_\alpha=-\frac{k_{r\alpha}}{\mu_\alpha}\,\mathbf{K}\,(\nabla p_\alpha-\rho_\alpha g\nabla z),
+\end{equation*}
+with porosity $\phi$, saturation $S_\alpha$, density $\rho_\alpha$, mass fraction $x_{c,\alpha}$ of component $c$ in
+phase $\alpha$, diffusion/dispersion flux $\mathbf{J}$, and well ($q_w$) and fracture-exchange ($q_f$) terms. Phase
+pressures differ by the capillary pressure, $p_1 = p_2 - P_c$. Fluxes use a two-point flux approximation with
+upwinded mobilities; time is discretized fully implicitly (backward Euler) and every step is solved with Newton's method.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.0cm}L@{}}
+\toprule
+\textbf{\key{FLUID\_MODEL}} & \textbf{\key{COMPONENT\_LIST}} & \textbf{Physics} \\
+\midrule
+\key{Compositional} & \key{CO2-Brine}, \key{H2-Brine}, \key{H2-CH4-Brine} & Two phases (gas = phase 1, brine = phase 2) and 2--3 components; densities and
+  phase compositions from the thermodynamic model (flash), dissolution of the gas in brine; solved in overall-composition
+  (\emph{molar}) variables $p, z_c$. \\
+\key{BlackOil} & \key{CO2-Brine}, \key{H2-Brine} & Black-oil description of the same systems (solubility $R_s$); needs the Symbolic Math Toolbox. \\
+\key{Compositional\_}\newline\key{Energy} & \key{CO2-Brine} & Compositional plus an energy equation (non-isothermal): add fluid and rock heat conductivity, specific heat and rock density. \\
+\key{Geothermal\_}\newline\key{SinglePhase/}\newline\key{MultiPhase} & -- & Single- or two-phase flow with an energy equation, for geothermal cases. \\
+\key{Immiscible} & -- & Two immiscible phases with constant compressibility. \emph{Does not run in the current DARSim} (Section~\ref{sec:limits}). \\
+\bottomrule
+\end{tabularx}
+\caption{Fluid models. Viscosities (\key{FLUID\_VISCOSITY}, Pa$\cdot$s) are constant input values, except the gas phase
+of \key{H2-CH4-Brine} (\key{NaN}: from the composition). \key{SALINITY} sets the brine salinity.}
+\end{table}
+
+Further physics set in the deck:
+\begin{itemize}
+  \item \textbf{Relative permeability} (\key{RELPERM}) and \textbf{capillary pressure} (\key{CAPILLARITY}) come from a
+        \emph{lookup table} (\file{LookupTable.txt}): curves of the wetting (brine) saturation $S_w$ with sections
+        \key{--wetting\_kr}, \key{--nonwetting\_drainage\_kr}, \key{--nonwetting\_imbibation\_kr}, \key{--Pc\_drainage}
+        and \key{--Pc\_imbibation}. DARSim takes $S_{wr}$ from the first wetting row and $S_{nr}$ from the last imbibition row.
+        With \key{FACIES\_INDEX}, each facies has its own table.
+  \item \textbf{Hysteresis} (\key{HYSTERESIS ON}): scanning curves between drainage and imbibition, with trapping of
+        the non-wetting phase, important for cyclic hydrogen storage and CO$_2$ trapping.
+  \item \textbf{Gravity} (\key{GRAVITY ON/OFF}); $z$ points up, so layer $k = 1$ is the bottom of the model.
+  \item \textbf{Diffusion and dispersion} (\key{DIFFUSION\_CONSTANTS} per phase, \key{DISPERSIVITY}).
+  \item \textbf{Rock}: compressibility, and for thermal models density, heat conductivity and specific heat.
+  \item \textbf{Initial state}: pressure, temperature and saturation (\key{INITIAL\_PRESSURE}, \ldots), or a full state
+        from a file (\key{INITIAL\_STATE}).
+  \item \textbf{Wells}: injectors and producers along a list of cells or points (\key{XYZ\_LIST}: two points make a
+        straight well), with a rate (pore volumes per day) or a bottom-hole pressure constraint, a well index, an
+        optional injection composition and an optional schedule.
+\end{itemize}
+
+\subsection{Grids}\label{sec:grids}
+The equations are the same on every grid; only the geometry and the connections between cells change.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  % Cartesian
+  \begin{scope}
+    \draw[step=0.5,ink2!70] (0,0) grid (3,2);
+    \draw[thick,accent] (0,0) rectangle (3,2);
+    \node[lab,below] at (1.5,-0.15) {\textbf{Cartesian}\\ \key{SPECGRID} $N_x\times N_y\times N_z$,\\ \key{DIMENSION} $L_x, L_y, L_z$};
+  \end{scope}
+  % Corner point
+  \begin{scope}[xshift=4.6cm]
+    \foreach \x/\t in {0/0.25,1/0.45,2/0.3,3/0.55} { \draw[ink2!50,dashed] (\x,-0.1) -- (\x+\t,2.3); }
+    \draw[ink2!80] (0,0) -- (1,0.15) -- (2,0.05) -- (3,0.2);
+    \draw[ink2!80] (0.06,0.5) -- (1.11,0.62) -- (2.07,0.4) -- (3.13,0.7);
+    \draw[ink2!80] (0.13,1.1) -- (1.22,1.2) -- (2.15,0.95) -- (3.27,1.3);
+    \draw[ink2!80] (0.21,1.7) -- (1.34,1.75) -- (2.24,1.55) -- (3.42,1.9);
+    \draw[ink2!80] (0,0) -- (0.21,1.7) (1,0.15) -- (1.34,1.75) (2,0.05) -- (2.24,1.55) (3,0.2) -- (3.42,1.9);
+    \draw[thick,outedge] (2.07,0.4) -- (2.15,0.95);
+    \node[lab,below] at (1.6,-0.15) {\textbf{Corner-point (CPG)}\\ cells between pillars, layers may\\ be thin, sloping or faulted};
+  \end{scope}
+  % Unstructured
+  \begin{scope}[xshift=9.4cm]
+    \coordinate (a) at (0,0); \coordinate (b) at (1.4,0); \coordinate (c) at (3,0); \coordinate (d) at (0,2);
+    \coordinate (e) at (1.6,2); \coordinate (f) at (3,2); \coordinate (g) at (0.8,1.0); \coordinate (h) at (2.2,0.9); \coordinate (i) at (1.5,1.4);
+    \draw[ink2!80] (a)--(b)--(g)--cycle (b)--(h)--(g) (b)--(c)--(h) (c)--(f)--(h) (h)--(f)--(e) (h)--(e)--(i) (g)--(h)--(i) (g)--(i)--(e) (g)--(e)--(d) (a)--(g)--(d);
+    \draw[thick,accent] (a) rectangle (f);
+    \node[lab,below] at (1.5,-0.15) {\textbf{Unstructured}\\ tetrahedra / prisms from a\\ Gmsh mesh (\texttt{.m} script)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The three grid types (vertical cross-sections).}
+\end{figure}
+
+\begin{description}[style=nextline,leftmargin=0pt]
+  \item[Cartesian (\key{GRID\_DISCRETIZATION CartesianGrid})] A box of $N_x\times N_y\times N_z$ equal cells.
+        Property files list one value per cell with $x$ running fastest, then $y$, then $z$; they must have exactly
+        $N_x N_y N_z$ values (DARSim Studio crops a larger file to the grid in the run folder). ADM is used on
+        Cartesian grids.
+  \item[Corner-point (\key{CornerPointGrid} + a \texttt{.grdecl} file)] The industry format: vertical or tilted
+        \emph{pillars} carry the corners of every cell, so layers can thin out, slope and be offset across faults.
+        DARSim reads the grid, computes cell volumes, centroids and transmissibilities (also across faults), and caches
+        the result as \file{CornerPointGridData.mat} in the run folder. With \key{INCLUDE\_ROCK\_PROPERTIES} the
+        permeability and porosity are taken from the \texttt{.grdecl} file.
+  \item[Unstructured (\key{UnstructuredGrid} + a mesh script)] A mesh from Gmsh (tetrahedra, prisms, pyramids),
+        loaded by a MATLAB script such as \file{unstructured_mesh.m}. \key{DIMENSION} and \key{SPECGRID} are then
+        dummies. Two-point fluxes use the face areas and cell centroids of the mesh.
+\end{description}
+
+\begin{note}[Viewing these grids]
+Cartesian grids are drawn by DARSim Studio straight from the deck. Corner-point and unstructured grids are built by
+DARSim, so the Studio draws them from the run output: run the case, then open \ui{Results}
+(Figure~\ref{fig:cpg}). DARSim writes corner-point cells as VTK voxels and unstructured cells as tetrahedra; both are shown.
+\end{note}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{figures/cpg.png}\hfill
+\includegraphics[width=0.49\linewidth]{figures/unstructured.png}
+\caption{Results on a corner-point grid (Test08, left) and an unstructured tetrahedral grid (Test09, right), with
+grid lines; CO$_2$ saturation near the injector after 10 days.}
+\label{fig:cpg}
+\end{figure}
+
+\subsection{Fractures: pEDFM}\label{sec:pedfm}
+Fractures are thin, highly conductive planes. Meshing them explicitly needs very small cells; instead DARSim
+\emph{embeds} them: every fracture gets its own 2D grid of fracture cells that lies independently on top of the
+matrix grid (EDFM). Fracture cells exchange mass with the matrix cells they cross, with neighbouring fracture cells,
+and with cells of other fractures where fractures intersect. The \emph{projection-based} EDFM (pEDFM) adds
+connections between the matrix cells on both sides of the fracture, projected onto the fracture, so that also
+\emph{low}-permeability fractures (flow barriers) are represented correctly.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[step=1,ink2!60] (0,0) grid (6,3);
+  \fill[outedge!15] (2,1) rectangle (3,2);
+  \draw[very thick,outedge] (0.3,0.4) -- (5.7,2.7);
+  \foreach \t in {0.0,0.2,0.4,0.6,0.8,1.0} { \fill[outedge] ($(0.3,0.4)!\t!(5.7,2.7)$) circle (1.4pt); }
+  \draw[thick,inedge,<->] (2.45,1.6) -- (2.62,1.22);
+  \draw[thick,accent,<->] (2.5,2.45) -- (2.5,1.55);
+  \draw[inedge] (2.62,1.3) -- (7.0,0.8) node[right,lab,text=inedge] {matrix--fracture (EDFM)};
+  \draw[accent] (2.5,2.3) -- (-0.8,2.6) node[left,lab,text=accent] {pEDFM: matrix--matrix\\ across the fracture};
+  \draw[outedge] (5.7,2.7) -- (7.0,2.7) node[right,lab,text=outedge] {fracture cells};
+  \node[lab] at (3,-0.35) {matrix grid (Cartesian, corner-point or unstructured)};
+\end{tikzpicture}
+\caption{A fracture (red) embedded in a matrix grid. Every fracture cell connects to the matrix cells it crosses
+(green); pEDFM adds projected matrix--matrix connections (blue).}
+\end{figure}
+
+The workflow depends on the grid:
+\begin{itemize}
+  \item \textbf{Cartesian and corner-point grids:} the fractures are described in \file{FractureInput.txt} (one row
+        per fracture: centre, length, width, angles, aperture, permeability, number of fracture cells). Before the
+        run, \texttt{DARSimFracGen} computes all connections and writes \file{Fracture_Output.txt}; the deck says
+        \key{FRACTURED ON Fracture\_Output.txt}. DARSim Studio runs the generator for you when you edit the fractures.
+  \item \textbf{Unstructured grids:} the deck points to the fracture input file itself, and DARSim generates the
+        connections during the run (cached as \file{fracture_process.mat}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{figures/fractures.png}\hfill
+\includegraphics[width=0.49\linewidth]{figures/pedfm.png}
+\caption{Two fractures in Test20: in the \ui{Geometry} tab before running (left), and their outlines in the results
+(right). With \ui{Slice / filter} you can hide matrix cells to see the fracture cells.}
+\end{figure}
+
+\subsection{Algebraic Dynamic Multilevel (ADM)}\label{sec:adm}
+Large models spend most of their time in the linear solver, while the solution varies strongly only near wells and
+displacement fronts. ADM solves each Newton step on a \emph{dynamic multilevel grid}: fine cells where the solution
+changes quickly, coarse cells (levels 1, 2, \ldots) where it is smooth. The state and the equations remain on the fine
+grid; only the linear system is reduced:
+\begin{equation*}
+\big(R\,J\,P\big)\,\delta x_{\mathrm{ADM}} = -R\,r, \qquad \delta x = P\,\delta x_{\mathrm{ADM}},
+\end{equation*}
+with the fine-scale Jacobian $J$ and residual $r$, a finite-volume restriction $R$ (sums the equations of the fine
+cells of each coarse cell) and a prolongation $P$ (multiscale basis functions for pressure, constant interpolation
+for saturations and compositions).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.5]
+  \draw[ink2!80] (0,0) grid[step=3] (9,6);  \node[lab,below] at (4.5,-0.2) {level 2};
+  \begin{scope}[xshift=11cm] \draw[ink2!80] (0,0) grid[step=1] (9,6); \node[lab,below] at (4.5,-0.2) {level 1}; \end{scope}
+  \begin{scope}[xshift=22cm] \draw[ink2!40] (0,0) grid[step=1/3] (9,6); \node[lab,below] at (4.5,-0.2) {level 0 (fine)}; \end{scope}
+  \draw[arr] (9.4,3) -- node[lab,above]{$P$} (10.6,3);
+  \draw[arr] (20.4,3) -- node[lab,above]{$P$} (21.6,3);
+  \node[lab] at (15.5,7.0) {restriction $R$ (fine $\rightarrow$ coarse) $\cdot$ prolongation $P$ (coarse $\rightarrow$ fine)};
+  % adaptive grid
+  \begin{scope}[xshift=11cm,yshift=-9cm]
+    \foreach \i/\j in {0/0,1/0,2/0,0/1,1/1,0/2} { \fill[outedge!12] (\i,\j) rectangle ++(1,1); \draw[ink2!45] (\i,\j) grid[step=1/3] ++(1,1); }
+    \draw[ink2!85] (0,0) grid[step=1] (6,3);
+    \draw[ink2!85] (0,0) rectangle (9,6) (6,0) -- (6,6) (3,3) -- (3,6) (0,3) -- (9,3);
+    \fill[accent] (0.17,0.17) circle (5pt);
+    \draw[very thick,outedge,dashed] (0,2.7) .. controls (1.6,2.5) and (2.6,1.6) .. (3.0,0);
+    \node[lab,below,text width=60mm] at (4.5,-0.2) {\textbf{the ADM grid of one time step}: fine at the well (blue) and the front (red), level 1 next to it, level 2 elsewhere};
+  \end{scope}
+  \draw[arr] (29.5,-1.2) |- node[lab,pos=0.3,right,text width=34mm,align=left]{select the cells of the next step: \key{TOLERANCE} on the change of \key{VARIABLE}} (20.4,-6);
+\end{tikzpicture}
+\caption{The coarse grids of ADM (coarsening ratio 3 in each direction) and the adaptive grid of one time step.}
+\end{figure}
+
+ADM is set in \file{SimulatorSettings.txt}: \key{ADM 1}, the number of \key{LEVELS}, the \key{COARSENING\_RATIOS}
+($x, y, z$), the \key{COARSENING\_CRITERION} (\key{dfdx}: spatial differences) of a \key{VARIABLE} (for example
+\key{z\_1} or \key{S\_1}) with a \key{TOLERANCE}, and the \key{PRESSURE\_INTERPOLATOR} (\key{Multiscale} with
+\key{COUPLED} basis functions) and \key{HYPERBOLIC\_INTERPOLATOR} (\key{Constant}). Wells are always kept fine.
+DARSim writes the coarse grids and their \key{ActiveCoarse} flags for every report step, and the log reports the
+number of active cells (``Number of ADM Active Grids'').
+
+In DARSim Studio, the \ui{Mesh} tab shows the coarse levels before you run (Figure~\ref{fig:admmesh}), and the
+\ui{Results} tab shows the adaptive grid of every report step (Section~\ref{sec:results}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/admmesh.png}
+\caption{The \ui{Mesh} tab of an ADM case (Test26): the fine grid with the level-1 coarse cells (3$\times$3$\times$3 fine cells) outlined.}
+\label{fig:admmesh}
+\end{figure}
+
+% =====================================================================
+\section{Files and folders}
+% =====================================================================
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.3cm}L@{}}
+\toprule
+\textbf{In the DARSim Studio folder} & \textbf{Purpose} \\
+\midrule
+\file{Start_DARSim_Studio.bat / .command / .sh} & Starters for Windows / macOS / Linux. \\
+\file{darsim_server.py} & The local server (Python standard library only). \\
+\file{DARSim_Studio.html} & The interface. \\
+\file{DARSimLogo2.png}, \file{vendor/} & Logo and the three.js 3D library. \\
+\file{Permeabilities/} & The permeability library (Section~\ref{sec:permlib}); its \file{README.md} describes the format. \\
+\file{matlab_compat/} & Used only when the Parallel Computing Toolbox is missing. \\
+\file{Documentation/} & This guide. \\
+\file{darsim_config.json} & Created on the first start: your MATLAB and workspace (personal; do not share). \\
+\midrule
+\textbf{In \file{DARSim_Studio_Workspace/}} & \\
+\midrule
+\file{darsim/} & The DARSim clone from GitHub (only read). Its \file{Examples/} and \file{IntegrationTests/} are the cases in the \ui{Test case} menu. \\
+\file{Cases/<name>/} & Your own cases. \\
+\file{Runs/<name>_<date>-<time>/} & One folder per run: the case files, \file{matlab.log}, \file{run_meta.json} and \file{Output/}. \\
+\bottomrule
+\end{tabularx}
+\caption{Files and folders.}
+\end{table}
+
+% =====================================================================
+\section{Using the interface}
+% =====================================================================
+\subsection{Layout}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/permeability.png}
+\caption{The interface: header with DARSim version, MATLAB status and \ui{Run simulation}; the sidebar with the case
+menu and the input sections; the viewer with its tabs (here the permeability of the FluidFlower example, log scale).}
+\end{figure}
+\begin{itemize}
+  \item \textbf{Header}: the DARSim commit in use, \ui{Update from GitHub}, the MATLAB chip (click it to choose MATLAB
+        or see missing toolboxes), and \ui{Run simulation}.
+  \item \textbf{Sidebar}: the \ui{Test case} menu, then sections \ui{General}, \ui{Grid \& geometry}, \ui{Permeability},
+        \ui{Porosity \& rock}, \ui{Fluid}, \ui{Initial conditions}, \ui{Wells}, \ui{Fractures} and \ui{Simulator settings}.
+        Problems with the input are listed at the top (red: DARSim will fail; orange: worth checking).
+  \item \textbf{Viewer tabs}: \ui{Geometry}, \ui{Mesh}, \ui{Permeability}, \ui{Porosity} (the case in 3D),
+        \ui{Results}, \ui{Production}, \ui{Run log}, and \ui{Input deck} (the text files, editable).
+        Drag to rotate, scroll to zoom, right-drag to pan; \ui{Top}, \ui{Front}, \ui{Side} and \ui{Zx} (vertical
+        exaggeration) set the view, \ui{PNG} saves a picture.
+\end{itemize}
+
+\subsection{A first simulation, step by step}
+\begin{enumerate}
+  \item In \ui{Test case}, choose \emph{Integration tests $\rightarrow$ Test07} (Cartesian, compositional CO$_2$--brine, 1\,000 cells).
+  \item Look at it in \ui{Geometry} and \ui{Permeability}. Change, for example, \ui{General $\rightarrow$ Total time} to 20 days.
+  \item Press \ui{Run simulation}. The \ui{Run log} tab shows MATLAB's output; a run of Test07 takes about half a minute.
+  \item Open \ui{Results}: choose the variable (\key{S\_1} is the CO$_2$ saturation), move the time slider or press
+        play. Open \ui{Production} for the well rates.
+  \item Integration tests are compared with their reference output automatically; the run is marked
+        \emph{$\checkmark$ benchmark} or \emph{$\neq$ benchmark}.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/deck.png}
+\caption{The \ui{Input deck} tab: \protect\file{Sim.txt} and \protect\file{SimulatorSettings.txt}. Edits here update the sidebar and vice versa.}
+\end{figure}
+
+\subsection{Your own case: New case}\label{sec:newcase}
+\ui{New case\ldots} opens a window that builds a complete case (based on Test07: compositional CO$_2$--brine, one
+injector and one producer):
+\begin{enumerate}
+  \item \textbf{Name}: the case is saved as \file{Cases/<name>/} and appears under \emph{Your cases}.
+  \item \textbf{Grid \& permeability}: a homogeneous field, or a field from the permeability library
+        (Section~\ref{sec:permlib}). For a library field you choose the number of cells and the start cell, so the
+        case can use a \emph{cut} of the field; a map shows the cut in red. \ui{Whole field} selects everything,
+        and \emph{keep the field's cell size} makes the domain size follow the number of cells.
+  \item \textbf{Rock \& conditions}: porosity, gravity, total time, initial pressure and temperature.
+  \item \textbf{Relative permeability \& capillary pressure}: one of
+        \begin{itemize}
+          \item \emph{Table of Test07} (CO$_2$--brine curves, with or without its capillary pressure);
+          \item \emph{Corey kr + Brooks--Corey Pc}: $k_{rw}=k_{rw}^0 S_e^{n_w}$, $k_{rn}=k_{rn}^0(1-S_e)^{n_n}$,
+                $P_c = p_e S_e^{-1/\lambda}$ (capped), with $S_e=(S_w-S_{wr})/(1-S_{wr})$ and imbibition curves that
+                end at $1-S_{nr}$;
+          \item \emph{Linear}, \emph{Quadratic} or \emph{Brooks--Corey (Burdine)} with residual saturations, end points
+                and exponents per phase.
+        \end{itemize}
+        Each choice shows a plot of the curves and is written as \file{LookupTable.txt}. Tick \ui{Hysteresis} for
+        scanning curves.
+  \item \textbf{Wells}: injection rate (pore volumes per day) and producer pressure.
+\end{enumerate}
+After \ui{Create case}, edit anything else in the sidebar and press \ui{Save} (or \key{Ctrl/Cmd+S}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{figures/newcase_cut.png}\hfill
+\includegraphics[width=0.49\linewidth]{figures/newcase_kr.png}
+\caption{\ui{New case}: a cut of 60$\times$110$\times$20 cells from the full SPE10 model (left), and Corey relative
+permeability with Brooks--Corey capillary pressure (right).}
+\end{figure}
+
+\subsection{The permeability library}\label{sec:permlib}
+The \file{Permeabilities/} folder holds 312 fields, all in mD:
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}L>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+\textbf{Folder} & \textbf{Fields} & \textbf{Grid} \\
+\midrule
+\file{SPE10_full/} & SPE10 model 2, the whole model: $k_x$, $k_y$, $k_z$ and porosity as one set & 60$\times$220$\times$85 \\
+\file{SPE10/} & top (Tarbert) and bottom (Upper Ness) layer of SPE10 model 2 & 220$\times$60$\times$1 \\
+\file{EggModel/}, \file{EggModel_21layers/} & 100 realisations of the Egg model, 7 or 21 layers & 60$\times$60$\times$7 / 21 \\
+\file{Geostatistical_00deg/} \ldots\ \file{_98deg/} & 20 realisations per correlation direction & 100$\times$100$\times$1 \\
+\file{DARSim_channels/} & high/low-permeability channels & 216$\times$54$\times$1 \\
+\file{Layered/} & 2 and 5 layers, barriers & 100$\times$10$\times$1, 99$\times$99$\times$1 \\
+\file{Patchy/} & patchy 3D fields, $\log_{10}$ values & 64$^3$, 128$^3$ \\
+\bottomrule
+\end{tabularx}
+\caption{The permeability library. The picker also lists the permeability files of the DARSim examples and tests.}
+\end{table}
+
+\begin{note}[SPE10 model 2]
+From the SPE Comparative Solution Project (\url{https://www.spe.org/web/csp/datasets/set02.htm}). Cells are
+20$\times$10$\times$2\,ft. The layers are stored bottom-up for DARSim ($z$ up): $k=1$--50 is the Upper Ness formation,
+$k=51$--85 the Tarbert formation. The 27\,579 cells with zero porosity are set to 0.001, since DARSim has no inactive
+cells. \emph{Your cases} contains a ready case \file{SPE10_full} (central injector, four corner producers; quadratic
+kr with $S_{wc}=S_{or}=0.2$); start with a cut of it in \ui{New case}, since the full model has 1.1 million cells.
+\end{note}
+
+You can add your own fields: put a text file with a header line \key{nx ny nz} followed by one value per cell
+($x$ fastest) in \file{Permeabilities/} or a sub-folder, optionally with a \file{<name>.json} giving its unit, scale,
+domain size and description (see \file{Permeabilities/README.md}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/permlib.png}
+\caption{Choosing a field from the library in \ui{New case}.}
+\end{figure}
+
+\subsection{Relative permeability in the sidebar}
+In \ui{Fluid}, \ui{Relperm model} offers \emph{Table} and the analytical models \emph{Linear}, \emph{Quadratic} and
+\emph{Corey (Brooks--Corey)}, each with its residual saturations $s_{irr}$, end points $k_{re}$ and exponents $n$ for
+phase 1 (gas / injected) and phase 2 (brine / wetting). The formula and a plot of the curves are shown. Because the
+current DARSim cannot run the analytical models directly, press \ui{Convert to lookup table}: it writes the same
+curves as a table and switches the case to \key{RELPERM Table}. \ui{Kr \& Pc from Corey parameters\ldots} writes a
+Corey / Brooks--Corey table for any case.
+
+\subsection{Results}\label{sec:results}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/results_adm.png}
+\caption{\ui{Results} of an ADM run (220$\times$60 cells, two coarse levels): CO$_2$ saturation with the adaptive grid
+of report 7. The toolbar counts the cells: 1\,890 instead of 13\,200 (fine 1\,638, level 1: 250, level 2: 2).}
+\label{fig:results}
+\end{figure}
+\begin{itemize}
+  \item \ui{Run} chooses the run; \ui{Variable} the field (pressures, saturations, compositions, densities, \ldots);
+        \ui{Range} with \ui{lock} keeps the colour scale fixed while animating; \ui{Slice / filter} cuts the model or
+        hides cells by value.
+  \item \ui{Grid}: \emph{Fine scale}, the \emph{coarse levels} of ADM, or the \emph{basis functions} of a multiscale run.
+  \item \textbf{ADM grid} (fine scale of an ADM run): draws the cells of the adaptive grid that ADM used at the current
+        report step, so the grid changes as you move through time. The variable \emph{ADM level (grid used)} colours
+        every cell by its level.
+  \item \ui{Fractures} shows the fracture cells of a fractured run.
+  \item Hover over a cell to read its index and value.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{figures/production.png}\hfill
+\includegraphics[width=0.49\linewidth]{figures/runlog.png}
+\caption{\ui{Production}: rate or cumulative production per well and phase (left). \ui{Run log}: MATLAB's output, here with
+the number of ADM active cells per time step (right).}
+\end{figure}
+
+% =====================================================================
+\section{Good to know}\label{sec:limits}
+% =====================================================================
+The current DARSim (December 2026) has a few models that are listed in its input format but do not run. DARSim
+Studio flags them in red and offers a working alternative:
+\begin{itemize}
+  \item \key{FLUID\_MODEL Immiscible}: the residual saturations never reach the fluid phases, and the run stops at
+        start-up. Use \key{Compositional} (as \ui{New case} does).
+  \item Analytical \key{RELPERM} models (\key{Linear}, \key{Quadratic}, \key{Corey}): same cause; use
+        \ui{Convert to lookup table}. \key{Foam} has no formulas yet.
+  \item \key{CAPILLARITY Linear}, \key{BrooksCorey} and \key{JLeverett} cannot run; use \key{Table}. A case
+        \emph{without} \key{CAPILLARITY} also stops with the compositional models, so ``no capillary pressure'' is
+        written as a table with zero $P_c$.
+  \item Cells with zero porosity make the linear system singular (DARSim has no inactive cells).
+\end{itemize}
+Other points:
+\begin{itemize}
+  \item Property files must match \key{SPECGRID} exactly. DARSim Studio crops larger files to the first
+        $N_x\times N_y\times N_z$ cells in the run folder (the case files are not changed).
+  \item Runs on several cores need the Parallel Computing Toolbox; without it DARSim runs on one core.
+  \item Test20 and Test21 show \emph{$\neq$ benchmark}: their stored reference output differs slightly from the
+        current DARSim. This is expected.
+\end{itemize}
+
+% =====================================================================
+\section{Troubleshooting}
+% =====================================================================
+\begin{description}[style=nextline,leftmargin=0pt]
+  \item[``MATLAB not found'' (red MATLAB chip)] Click the chip and choose MATLAB, or type its path, e.g.\\
+        \texttt{C:\textbackslash Program Files\textbackslash MATLAB\textbackslash R2025a\textbackslash bin\textbackslash matlab.exe},\\
+        \texttt{/Applications/MATLAB\_R2025a.app/bin/matlab} or \texttt{/usr/local/MATLAB/R2025a/bin/matlab}.
+  \item[``Toolboxes missing'' (orange chip)] Click it to see which. BlackOil cases need the Symbolic Math Toolbox:
+        set \ui{Fluid $\rightarrow$ Fluid model} to \emph{Compositional} to run them without it.
+  \item[``DARSim not downloaded'' / ``Update failed''] Check the internet connection, then press \ui{Update from GitHub}.
+  \item[The page does not load] Make sure the terminal window is open, then go to \url{http://127.0.0.1:8766}. If
+        another program uses the port, start with \texttt{--port 8777}.
+  \item[``unknown endpoint'' or an empty permeability library] An older DARSim Studio is still running. Start
+        DARSim Studio again; it replaces the old one.
+  \item[A run fails] Read the end of the \ui{Run log}: MATLAB names the file and line. Check the red items at the top
+        of the sidebar first.
+\end{description}
+
+\subsection*{Updating and removing}
+To update DARSim Studio, unzip the new version over the old folder (your \file{darsim_config.json}, cases and runs are
+kept). To remove it, delete the DARSim Studio folder and \file{DARSim_Studio_Workspace/} in your home folder.
+
+\end{document}

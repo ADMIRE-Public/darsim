@@ -1,0 +1,11 @@
+{
+  "unit": "mD",
+  "scale": "Linear",
+  "length": [
+    500,
+    500,
+    1
+  ],
+  "description": "geostatistical realisation, correlation direction 45deg (100 x 100)",
+  "source": "DARSim2/Permeability: GeoStatisticalModels/45deg"
+}

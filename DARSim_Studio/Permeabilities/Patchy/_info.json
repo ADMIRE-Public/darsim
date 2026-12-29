@@ -1,0 +1,6 @@
+{
+  "unit": "mD",
+  "scale": "Logarithmic",
+  "description": "patchy 3D field, log10 of k in mD (as the DARSim2 examples use it)",
+  "source": "DARSim2/Permeability: GeoStatisticalModels/Patchy"
+}

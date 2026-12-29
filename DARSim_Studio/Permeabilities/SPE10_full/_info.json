@@ -1,0 +1,17 @@
+{
+  "unit": "mD",
+  "scale": "Linear",
+  "length": [
+    365.76,
+    670.5600000000001,
+    51.816
+  ],
+  "description": "SPE10 model 2, full 60 x 220 x 85, layers flipped for DARSim (z up): Upper Ness k 1-50 at the bottom, Tarbert k 51-85 on top. Porosity floored at 0.001 (27,579 cells have 0; DARSim has no inactive cells).",
+  "set": {
+    "X": "SPE10_full_kx.txt",
+    "Y": "SPE10_full_ky.txt",
+    "Z": "SPE10_full_kz.txt",
+    "POROSITY": "SPE10_full_porosity.txt"
+  },
+  "source": "SPE Comparative Solution Project, dataset 2: https://www.spe.org/web/csp/datasets/set02.htm (por_perm_case2a.zip)"
+}
